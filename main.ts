@@ -18,6 +18,11 @@ function main(): void {
   if (WORD.trim().length === 0 || /\s/.test(WORD)) {
     throw new Error("word must be a single non-blank token with no whitespace");
   }
+  // The judge compares one plain word: no digits, punctuation or hyphens,
+  // so a compound or a typo cannot slip in as the entry.
+  if (!/^[a-z]+$/.test(WORD)) {
+    throw new Error("word must be one plain lowercase word, letters only");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   if (!existsSync(outDir)) {
